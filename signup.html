@@ -55,7 +55,7 @@ let L=0;try{L=+localStorage.getItem('kubali_su_t')||0}catch(x){}if(Date.now()-L<
 const rec={name:d.name,email:d.email,phone:normPhone(d.phone,d.country),country:d.country,type:d.type,kra:d.kra||undefined,reg:g('reg')||undefined,plan:d.plan,
 consent:{terms:true,age18:true,crossBorder:true,idVerification:k('cid'),marketing:k('cmk'),version:CONFIG.VERSION,at:new Date().toISOString()}};
 $('#go').disabled=true;try{if(CONFIG.ENDPOINT){const r=await fetch(CONFIG.ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(rec)});if(!r.ok)throw new Error('server '+r.status)}
-try{const S=JSON.parse(localStorage.getItem('kubali1'))||{};S.deals=S.deals||[];S.posts=S.posts||[];S.me={name:rec.name,phone:rec.phone};localStorage.setItem('kubali1',JSON.stringify(S));localStorage.setItem('kubali_su',JSON.stringify({plan:rec.plan,consent:rec.consent}));localStorage.setItem('kubali_su_t',String(Date.now()))}catch(x){}
+try{const S=JSON.parse(localStorage.getItem('kubali1'))||{};S.deals=S.deals||[];S.posts=S.posts||[];S.me={...(S.me||{}),name:rec.name,phone:rec.phone};localStorage.setItem('kubali1',JSON.stringify(S));localStorage.setItem('kubali_su',JSON.stringify({plan:rec.plan,consent:rec.consent}));localStorage.setItem('kubali_su_t',String(Date.now()))}catch(x){}
 $('#f').innerHTML='<h2>✔ '+(CONFIG.ENDPOINT?'Check your email':'Profile saved on this device')+'</h2><p>'+(CONFIG.ENDPOINT?'We sent a one-time sign-in link to confirm your email.':'Your details are saved on this device only.')+'</p><p><a href="index.html">Open Kubali</a></p>'}
 catch(x){msg.textContent='Could not complete sign-up. Check your connection and retry.';$('#go').disabled=false}})}
 </script></main></body></html>
